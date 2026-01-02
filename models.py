@@ -8,10 +8,13 @@ class ProductOutput(BaseModel):
     """Schema for the final product package output."""
 
     name: str = Field(..., description="The name of the product.")
-    motto: str = Field(..., description="A catchy motto for the product.")
     scope: str = Field(..., description="The scope of the product.")
-    timeline: str = Field(..., description="The 30-day operational roadmap.")
-    deliverables: List[str] = Field(..., description="List of tangible deliverables.")
+    operational_roadmap: str = Field(
+        ...,
+        description=(
+            "The customer value creation roadmap and operational flow."
+        ),
+    )
     pricing_strategy: str = Field(..., description="The pricing strategy.")
     sales_pitch: str = Field(..., description="The sales pitch and landing page copy.")
 
